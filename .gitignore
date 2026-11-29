@@ -4,4 +4,5 @@ Dataset/zip_malware/
 Dataset/zip_benign/
 Dataset/unzip_malware/
 Dataset/unzip_benign/
-
+Dataset/filtered_malware/
+Dataset/filtered_benign
