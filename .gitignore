@@ -1,1 +1,7 @@
 .venv/
+
+Dataset/zip_malware/
+Dataset/zip_benign/
+Dataset/unzip_malware/
+Dataset/unzip_benign/
+
