@@ -24,7 +24,6 @@ OUTPUT_DIRS = {
 
 REPORT_PATH = BASE_DIR / "filter_report.csv"
 
-# Files considered JavaScript source files.
 JS_EXTENSIONS = {".js", ".mjs", ".cjs"}
 
 # ============================================================
@@ -32,16 +31,6 @@ JS_EXTENSIONS = {".js", ".mjs", ".cjs"}
 # ============================================================
 
 def version_key(version):
-	"""
-	Extract numeric components from a version string.
-	Examples:
-		1.0.0 -> (1, 0, 0)
-		2.1   -> (2, 1)
-		10.0  -> (10, 0)
-
-	This is intended for ordinary numeric npm package versions.
-	"""
-
 	numbers = re.findall(r"\d+", version)
 
 	if not numbers:
@@ -54,21 +43,77 @@ def is_version_directory(path):
 	return path.is_dir() and version_key(path.name) is not None
 
 
+# ============================================================
+# Package root detection and normalization
+# ============================================================
+
 def find_package_root(version_dir):
 	"""
-	NPMAnalysis commonly uses:
-		package-name/version/package/
+	Identify the actual npm package root.
 
-	If the inner 'package' directory exists, use it.
-	Otherwise, use the version directory itself.
+	Preferred layout:
+		version_dir/.../package/package.json
+
+	Also supports:
+		version_dir/package.json
+
+	Returns:
+		(package_root, reason)
+
+	package_root is None if no unique root can be identified.
 	"""
 
-	inner = version_dir / "package"
+	package_json_files = []
 
-	if inner.is_dir():
-		return inner
+	# Recursively search while skipping inaccessible directories.
+	try:
+		for current_root, dirs, files in __import__("os").walk(
+			version_dir,
+			onerror=lambda e: None
+		):
+			current_root = Path(current_root)
 
-	return version_dir
+			for filename in files:
+				if filename != "package.json":
+					continue
+
+				p = current_root / filename
+
+				try:
+					if p.is_file() and not p.is_symlink():
+						package_json_files.append(p)
+				except (OSError, PermissionError):
+					continue
+
+	except (OSError, PermissionError):
+		return None, "unreadable_package"
+
+	if not package_json_files:
+		return None, "missing_package_json"
+
+	# Prefer directories literally named "package".
+	package_candidates = [
+		p.parent
+		for p in package_json_files
+		if p.parent.name == "package"
+	]
+
+	if len(package_candidates) == 1:
+		return package_candidates[0], "eligible"
+
+	if len(package_candidates) > 1:
+		return None, "ambiguous_package_roots"
+
+	# Fallback: package.json directly inside the version directory.
+	direct_package_json = version_dir / "package.json"
+
+	try:
+		if direct_package_json.is_file() and not direct_package_json.is_symlink():
+			return version_dir, "eligible"
+	except (OSError, PermissionError):
+		return None, "unreadable_package"
+
+	return None, "package_directory_not_found"
 
 
 # ============================================================
@@ -77,8 +122,7 @@ def find_package_root(version_dir):
 
 def inspect_package(package_root):
 	"""
-	Returns:
-		(status, reason)
+	Returns: (status, reason)
 
 	Status:
 		True  = eligible
@@ -88,11 +132,13 @@ def inspect_package(package_root):
 	if not package_root.exists() or not package_root.is_dir():
 		return False, "missing_package_directory"
 
+	if not (package_root / "package.json").is_file():
+		return False, "missing_package_json"
+
 	try:
-		# Enumerate files without executing anything.
 		files = list(package_root.rglob("*"))
 
-		# Check whether the package contains any files.
+		# Ignore symbolic links when inspecting files.
 		regular_files = [
 			f for f in files
 			if f.is_file() and not f.is_symlink()
@@ -101,7 +147,6 @@ def inspect_package(package_root):
 		if not regular_files:
 			return False, "empty_package"
 
-		# Check for JavaScript source files.
 		js_files = [
 			f for f in regular_files
 			if f.suffix.lower() in JS_EXTENSIONS
@@ -110,11 +155,12 @@ def inspect_package(package_root):
 		if not js_files:
 			return False, "no_javascript_source"
 
-		# Check whether files can be opened and read.
+		# Check readability without executing files.
 		for file_path in regular_files:
 			try:
 				with file_path.open("rb") as f:
 					f.read(1)
+
 			except (OSError, PermissionError):
 				return False, "unreadable_package"
 
@@ -157,12 +203,13 @@ def process_category(category):
 		package_name_dir = source_root / package_name
 
 		version_dirs = sorted(
-			[p for p in package_name_dir.iterdir()
-				if is_version_directory(p)],
+			[
+				p for p in package_name_dir.iterdir()
+				if is_version_directory(p)
+			],
 			key=lambda p: version_key(p.name)
 		)
 
-		# Expected layout: package-name/version/package/
 		if not version_dirs:
 			report_rows.append({
 				"category": category,
@@ -189,11 +236,27 @@ def process_category(category):
 
 			print(
 				f"[EXCLUDED] {package_name}/{version_dir.name}: "
-				f"older version"
+				"older version"
 			)
 
 		version = latest_version_dir.name
-		package_root = find_package_root(latest_version_dir)
+
+		# Locate the actual package root recursively.
+		package_root, root_reason = find_package_root(
+			latest_version_dir
+		)
+
+		if package_root is None:
+			report_rows.append({
+				"category": category,
+				"package": package_name,
+				"version": version,
+				"status": "excluded",
+				"reason": root_reason,
+			})
+
+			print(f"[EXCLUDED] {package_name}/{version}: {root_reason}")
+			continue
 
 		eligible, reason = inspect_package(package_root)
 
@@ -209,28 +272,19 @@ def process_category(category):
 			print(f"[EXCLUDED] {package_name}/{version}: {reason}")
 			continue
 
-		# Preserve the package/version/package structure.
+		# Normalized output: only actual package contents.
 		destination = output_root / package_name / version
 
-		destination.mkdir(parents=True, exist_ok=True)
-
-		if package_root == latest_version_dir:
-			copy_source = package_root
-			copy_destination = destination
-		else:
-			copy_source = package_root
-			copy_destination = destination / "package"
+		destination.parent.mkdir(parents=True, exist_ok=True)
 
 		try:
 			shutil.copytree(
-				copy_source,
-				copy_destination,
-				symlinks=False,
-				dirs_exist_ok=True,
+				package_root,
+				destination,
+				symlinks=True,
 			)
 
 		except (OSError, shutil.Error) as e:
-			# Remove incomplete copy.
 			if destination.exists():
 				shutil.rmtree(destination)
 
@@ -250,7 +304,7 @@ def process_category(category):
 			"package": package_name,
 			"version": version,
 			"status": "included",
-			"reason": "eligible",
+			"reason": "eligible_normalized",
 		})
 
 		print(f"[INCLUDED] {package_name}/{version}")
@@ -282,7 +336,6 @@ def main():
 	]
 
 	with REPORT_PATH.open("w", newline="", encoding="utf-8") as f:
-
 		writer = csv.DictWriter(f, fieldnames=fieldnames)
 		writer.writeheader()
 		writer.writerows(all_rows)
@@ -307,7 +360,7 @@ def main():
 		print(f"  Excluded: {excluded}")
 
 	print(f"\nReport: {REPORT_PATH}")
-	print("Filtering complete.")
+	print("Filtering and normalization complete.")
 
 
 if __name__ == "__main__":

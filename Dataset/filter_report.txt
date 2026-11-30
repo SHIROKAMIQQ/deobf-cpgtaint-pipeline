@@ -2,8 +2,8 @@
 FILTERING SUMMARY
 ============================================================
 Malware:
-  Included: 4036
-  Excluded: 2373
+  Included: 4035
+  Excluded: 2374
 Benign:
   Included: 6876
   Excluded: 412
