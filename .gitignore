@@ -6,6 +6,8 @@ Dataset/unzip_malware/
 Dataset/unzip_benign/
 Dataset/filtered_malware/
 Dataset/filtered_benign/
+Dataset/experiment_malware/
+Dataset/experiment_benign/
 
 Dataset/zip_malware/.gitkeep
 Dataset/zip_benign/.gitkeep
