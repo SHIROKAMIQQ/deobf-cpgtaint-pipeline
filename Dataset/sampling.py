@@ -156,15 +156,17 @@ def load_evasion_groups():
 # Sampling
 # ============================================================
 
-def sample_packages(package_pool, sample_size, group_name, rng):
+def sample_packages(package_pool, sample_size, group_name, seed):
 
-	available = list(package_pool)
+	available = sorted(package_pool)
 
 	if len(available) < sample_size:
 		raise ValueError(
 			f"Insufficient packages for {group_name}: "
 			f"requested {sample_size}, available {len(available)}"
 		)
+
+	rng = random.Random(seed)
 
 	return rng.sample(available, sample_size)
 
@@ -238,8 +240,6 @@ def copy_samples(
 
 def main():
 
-	rng = random.Random(RANDOM_SEED)
-
 	# Reset experiment directories.
 	for output_dir in (
 		EXPERIMENT_BENIGN,
@@ -290,7 +290,7 @@ def main():
 		benign_package_map.keys(),
 		BENIGN_SAMPLE_SIZE,
 		"benign",
-		rng
+		RANDOM_SEED
 	)
 
 	# --------------------------------------------------------
@@ -301,21 +301,21 @@ def main():
 		deobf_pool,
 		MALWARE_GROUP_SAMPLE_SIZE,
 		"deobf",
-		rng
+		RANDOM_SEED
 	)
 
 	nondeobf_selected = sample_packages(
 		nondeobf_pool,
 		MALWARE_GROUP_SAMPLE_SIZE,
 		"nondeobf",
-		rng
+		RANDOM_SEED
 	)
 
 	non_evasion_selected = sample_packages(
 		non_evasion_pool,
 		MALWARE_GROUP_SAMPLE_SIZE,
 		"non_evasion",
-		rng
+		RANDOM_SEED
 	)
 
 	# --------------------------------------------------------
