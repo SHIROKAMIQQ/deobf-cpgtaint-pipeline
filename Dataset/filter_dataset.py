@@ -26,7 +26,7 @@ OUTPUT_DIRS = {
 REPORT_PATH = BASE_DIR / "filter_report.csv"
 ANNOTATION_PATH = BASE_DIR / "package_complexity_analysis.csv"
 
-JS_EXTENSIONS = {".js", ".mjs", ".cjs"}
+JS_EXTENSIONS = {".js", ".ts"}
 
 ANNOTATED_PACKAGE_IDS = set()
 

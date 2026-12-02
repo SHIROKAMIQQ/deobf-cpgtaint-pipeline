@@ -2,9 +2,9 @@
 FILTERING SUMMARY
 ============================================================
 Malware:
-  Included: 3917
-  Excluded: 2492
+  Included: 3913
+  Excluded: 2496
   Missing annotations: 121
 Benign:
-  Included: 6868
-  Excluded: 420
+  Included: 6917
+  Excluded: 371
