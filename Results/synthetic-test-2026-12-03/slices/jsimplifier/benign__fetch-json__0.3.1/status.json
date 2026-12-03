@@ -1,0 +1,23 @@
+{
+  "input_dir": "Pipeline/runs/synthetic/deobfuscated/benign__fetch-json__0.3.1",
+  "timeout_seconds": 180,
+  "phase": "done",
+  "timed_out": false,
+  "error": null,
+  "cpg_seconds": 6.044,
+  "cpg_file_count": 1,
+  "cpg_files": [
+    "index.js"
+  ],
+  "cpg_method_count": 9,
+  "cpg_call_count": 19,
+  "slicing_seconds": 0.151,
+  "slice_count": 1,
+  "nonempty_slice_count": 1,
+  "total_seconds": 7.44,
+  "condition": "jsimplifier",
+  "exit_code": 0,
+  "killed_by_runner": false,
+  "wall_seconds": 7.89,
+  "runner_finished": true
+}

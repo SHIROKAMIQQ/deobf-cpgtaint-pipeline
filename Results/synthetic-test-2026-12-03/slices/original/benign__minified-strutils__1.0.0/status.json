@@ -1,0 +1,21 @@
+{
+  "input_dir": "Pipeline/tests/synthetic/experiment_benign/minified-strutils/1.0.0",
+  "timeout_seconds": 180,
+  "phase": "done",
+  "timed_out": false,
+  "error": null,
+  "cpg_seconds": 4.352,
+  "cpg_file_count": 0,
+  "cpg_files": [],
+  "cpg_method_count": 0,
+  "cpg_call_count": 0,
+  "slicing_seconds": 0.01,
+  "slice_count": 0,
+  "nonempty_slice_count": 0,
+  "total_seconds": 5.387,
+  "condition": "original",
+  "exit_code": 0,
+  "killed_by_runner": false,
+  "wall_seconds": 5.81,
+  "runner_finished": true
+}

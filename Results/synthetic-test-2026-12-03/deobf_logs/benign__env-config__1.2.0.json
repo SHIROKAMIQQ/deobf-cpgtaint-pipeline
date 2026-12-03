@@ -1,0 +1,25 @@
+{
+  "key": "benign__env-config__1.2.0",
+  "package_id": "env-config/1.2.0",
+  "dataset": "benign",
+  "group": "benign",
+  "source_dir": "Pipeline/tests/synthetic/experiment_benign/env-config/1.2.0",
+  "package_status": "ok",
+  "js_files": 1,
+  "js_files_ok": 1,
+  "js_files_failed": 0,
+  "seconds": 4.69,
+  "on_file_failure": "keep-original",
+  "finished": true,
+  "files": [
+    {
+      "file": "index.js",
+      "bytes": 377,
+      "status": "ok",
+      "seconds": 4.69,
+      "exit_code": 0,
+      "unpacked_module_files": 0,
+      "output": "deobfuscated"
+    }
+  ]
+}

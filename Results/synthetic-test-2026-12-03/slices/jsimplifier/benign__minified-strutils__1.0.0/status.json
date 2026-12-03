@@ -1,0 +1,21 @@
+{
+  "input_dir": "Pipeline/runs/synthetic/deobfuscated/benign__minified-strutils__1.0.0",
+  "timeout_seconds": 180,
+  "phase": "done",
+  "timed_out": false,
+  "error": null,
+  "cpg_seconds": 4.251,
+  "cpg_file_count": 0,
+  "cpg_files": [],
+  "cpg_method_count": 0,
+  "cpg_call_count": 0,
+  "slicing_seconds": 0.021,
+  "slice_count": 0,
+  "nonempty_slice_count": 0,
+  "total_seconds": 5.264,
+  "condition": "jsimplifier",
+  "exit_code": 0,
+  "killed_by_runner": false,
+  "wall_seconds": 5.73,
+  "runner_finished": true
+}

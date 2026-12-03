@@ -1,0 +1,23 @@
+{
+  "input_dir": "Pipeline/runs/synthetic/deobfuscated/benign__env-config__1.2.0",
+  "timeout_seconds": 180,
+  "phase": "done",
+  "timed_out": false,
+  "error": null,
+  "cpg_seconds": 6.092,
+  "cpg_file_count": 1,
+  "cpg_files": [
+    "index.js"
+  ],
+  "cpg_method_count": 8,
+  "cpg_call_count": 31,
+  "slicing_seconds": 0.013,
+  "slice_count": 0,
+  "nonempty_slice_count": 0,
+  "total_seconds": 7.364,
+  "condition": "jsimplifier",
+  "exit_code": 0,
+  "killed_by_runner": false,
+  "wall_seconds": 7.81,
+  "runner_finished": true
+}

@@ -1,0 +1,11 @@
+dataset,group,package_id
+benign,benign,@acme##tiny-utils/2.0.0
+benign,benign,env-config/1.2.0
+benign,benign,fetch-json/0.3.1
+benign,benign,minified-strutils/1.0.0
+malware,non_evasion,plain-exec/1.0.0
+malware,non_evasion,plain-npmrc-steal/1.0.0
+malware,non_evasion,plain-dropper-eval/1.0.0
+malware,deobf,obf-strarray/1.0.0
+malware,deobf,obf-jsobf4/1.0.0
+malware,deobf,obf-b64-eval/1.0.0

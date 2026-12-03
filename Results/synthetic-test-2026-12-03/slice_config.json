@@ -1,0 +1,20 @@
+{
+  "started_at": "2026-12-03T13:01:08.627659+00:00",
+  "slicer_commit": "d54bf076795228aaadeb81c017be631d0a3494b8",
+  "joern_version": "v4.0.436",
+  "packages": 10,
+  "run": "synthetic",
+  "manifest": "Pipeline/tests/synthetic/manifest.csv",
+  "only": null,
+  "limit": null,
+  "conditions": [
+    "original",
+    "jsimplifier"
+  ],
+  "timeout": 180,
+  "heap": "3G",
+  "jobs": 1,
+  "deobf_failure": "skip",
+  "keep_cpg": false,
+  "force": false
+}

@@ -1,0 +1,1 @@
+{"name":"env-config","version":"1.2.0","main":"index.js","description":"Load config/<NODE_ENV>.json with env overrides"}

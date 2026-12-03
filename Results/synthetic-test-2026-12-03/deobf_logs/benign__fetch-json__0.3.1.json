@@ -1,0 +1,25 @@
+{
+  "key": "benign__fetch-json__0.3.1",
+  "package_id": "fetch-json/0.3.1",
+  "dataset": "benign",
+  "group": "benign",
+  "source_dir": "Pipeline/tests/synthetic/experiment_benign/fetch-json/0.3.1",
+  "package_status": "ok",
+  "js_files": 1,
+  "js_files_ok": 1,
+  "js_files_failed": 0,
+  "seconds": 4.73,
+  "on_file_failure": "keep-original",
+  "finished": true,
+  "files": [
+    {
+      "file": "index.js",
+      "bytes": 374,
+      "status": "ok",
+      "seconds": 4.72,
+      "exit_code": 0,
+      "unpacked_module_files": 0,
+      "output": "deobfuscated"
+    }
+  ]
+}

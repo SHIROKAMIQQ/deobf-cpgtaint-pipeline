@@ -1,0 +1,20 @@
+{
+  "started_at": "2026-12-03T13:00:19.576282+00:00",
+  "manifest": "Pipeline/tests/synthetic/manifest.csv",
+  "packages": 10,
+  "jsimplifier_dir": "Pipeline/tools/JSIMPLIFIER",
+  "jsimplifier_commit": "eaa72ae63758957ac95b2f5e3391fefb96827987",
+  "node_version": "v22.23.5",
+  "run": "synthetic",
+  "limit": null,
+  "model": "none",
+  "skip_dynamic": false,
+  "file_timeout": 300,
+  "max_file_bytes": 0,
+  "on_file_failure": "keep-original",
+  "include_unpacked_modules": false,
+  "jobs": 2,
+  "node_memory_mb": 4096,
+  "force": false,
+  "only": null
+}

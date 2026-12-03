@@ -1,0 +1,23 @@
+{
+  "input_dir": "Pipeline/tests/synthetic/experiment_benign/fetch-json/0.3.1",
+  "timeout_seconds": 180,
+  "phase": "done",
+  "timed_out": false,
+  "error": null,
+  "cpg_seconds": 5.401,
+  "cpg_file_count": 1,
+  "cpg_files": [
+    "index.js"
+  ],
+  "cpg_method_count": 9,
+  "cpg_call_count": 18,
+  "slicing_seconds": 0.134,
+  "slice_count": 1,
+  "nonempty_slice_count": 1,
+  "total_seconds": 6.567,
+  "condition": "original",
+  "exit_code": 0,
+  "killed_by_runner": false,
+  "wall_seconds": 7.07,
+  "runner_finished": true
+}

@@ -15,3 +15,10 @@ Dataset/unzip_malware/.gitkeep
 Dataset/unzip_benign/.gitkeep
 Dataset/filtered_malware/.gitkeep
 Dataset/filtered_benign/.gitkeep
+
+# Pipeline: external tools, build output and run results
+Pipeline/tools/
+Pipeline/slicer_wrapper/build/
+Pipeline/runs/
+__pycache__/
+.DS_Store

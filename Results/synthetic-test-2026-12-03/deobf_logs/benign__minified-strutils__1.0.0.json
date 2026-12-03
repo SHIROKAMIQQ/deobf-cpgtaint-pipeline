@@ -1,0 +1,25 @@
+{
+  "key": "benign__minified-strutils__1.0.0",
+  "package_id": "minified-strutils/1.0.0",
+  "dataset": "benign",
+  "group": "benign",
+  "source_dir": "Pipeline/tests/synthetic/experiment_benign/minified-strutils/1.0.0",
+  "package_status": "ok",
+  "js_files": 1,
+  "js_files_ok": 1,
+  "js_files_failed": 0,
+  "seconds": 5.05,
+  "on_file_failure": "keep-original",
+  "finished": true,
+  "files": [
+    {
+      "file": "dist/strutils.min.js",
+      "bytes": 348,
+      "status": "ok",
+      "seconds": 5.05,
+      "exit_code": 0,
+      "unpacked_module_files": 0,
+      "output": "deobfuscated"
+    }
+  ]
+}
